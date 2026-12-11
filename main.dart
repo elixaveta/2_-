@@ -103,7 +103,7 @@ class _NotesPageState extends State<NotesPage> {
       appBar: AppBar(title: const Text('Мои заметки')),
       body: Column(
         children: [
-          // Поле ввода и кнопка "Сохранить"
+          
           Padding(
             padding: const EdgeInsets.all(12.0),
             child: Row(
@@ -138,7 +138,7 @@ class _NotesPageState extends State<NotesPage> {
                         margin: const EdgeInsets.only(bottom: 8),
                         child: ListTile(
                           title: Text(note.text),
-                          // Кнопка удаления
+                          
                           trailing: IconButton(
                             icon: const Icon(Icons.delete, color: Colors.red),
                             onPressed: () => _deleteNote(note.id),
