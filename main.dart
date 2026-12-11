@@ -1,28 +1,3 @@
-// import 'package:flutter/material.dart';
-
-// import 'di/service_locator.dart';
-// import 'ui/animals_page.dart';
-
-// void main() {
-//   setupLocator(); // Инициализация get_it
-//   runApp(const MyApp());
-// }
-
-// class MyApp extends StatelessWidget {
-//   const MyApp({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return MaterialApp(
-//       title: 'Энциклопедия',
-//       theme: ThemeData(
-//         colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
-//         useMaterial3: true,
-//       ),
-//       home: const AnimalsPage(),
-//     );
-//   }
-// }
 
 import 'package:flutter/material.dart';
 
@@ -47,14 +22,12 @@ class NotesApp extends StatelessWidget {
   }
 }
 
-// 1. Модель данных
 class Note {
   Note({required this.id, required this.text});
   final int id;
   String text;
 }
 
-// 2. Главный экран
 class NotesPage extends StatefulWidget {
   const NotesPage({super.key});
 
@@ -73,7 +46,6 @@ class _NotesPageState extends State<NotesPage> {
     super.dispose();
   }
 
-  // Добавление заметки
   void _addNote() {
     final text = _controller.text.trim();
     if (text.isEmpty) {
@@ -87,14 +59,12 @@ class _NotesPageState extends State<NotesPage> {
     _controller.clear();
   }
 
-  // Удаление заметки
   void _deleteNote(int id) {
     setState(() {
       _notes.removeWhere((note) => note.id == id);
     });
   }
 
-  // Редактирование заметки (диалоговое окно)
   Future<void> _editNote(Note note) async {
     final editController = TextEditingController(text: note.text);
 
@@ -156,7 +126,6 @@ class _NotesPageState extends State<NotesPage> {
             ),
           ),
 
-          // Список заметок
           Expanded(
             child: _notes.isEmpty
                 ? const Center(child: Text('Заметок пока нет'))
@@ -174,7 +143,6 @@ class _NotesPageState extends State<NotesPage> {
                             icon: const Icon(Icons.delete, color: Colors.red),
                             onPressed: () => _deleteNote(note.id),
                           ),
-                          // Нажатие на заметку открывает редактирование
                           onTap: () => _editNote(note),
                         ),
                       );
